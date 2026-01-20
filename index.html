@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Honest Confession</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+    font-family: "Segoe UI", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+
+  .box {
+    background: rgba(0, 0, 0, 0.55);
+    padding: 35px;
+    border-radius: 15px;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+  }
+
+  h1 {
+    margin-bottom: 15px;
+    font-size: 26px;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.7;
+    display: none;
+    animation: fadeIn 1s ease forwards;
+  }
+
+  button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #f5b7b1;
+    color: #2c2c2c;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #f1948a;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>Secret 😝</h1>
+
+  <p id="part1">
+    I've come to admire the kind of person you are. Your presence, and the why you carry yourself have quietly made an impression of me.
+  </p>
+
+  <p id="part2">
+    This feeling isn’t rushed or impulsive. It’s a quiet respect and attraction that
+    developed naturally, without expectation or pressure.
+  </p>
+
+  <p id="part3">
+    I’m not asking for anything in return. I simply wanted to express the truth
+    with maturity and respect, whatever your feelings may be.
+  </p>
+
+  <button id="nextBtn" onclick="nextPart()">Read</button>
+</div>
+
+<script>
+  let step = 0;
+  const parts = ["part1", "part2", "part3"];
+  const btn = document.getElementById("nextBtn");
+
+  function nextPart() {
+    if (step < parts.length) {
+      document.getElementById(parts[step]).style.display = "block";
+      step++;
+      if (step === parts.length) {
+        btn.innerText = "Thats all thank you for reading😘";
+      }
+    }
+  }
+</script>
+
+</body>
+</html>
